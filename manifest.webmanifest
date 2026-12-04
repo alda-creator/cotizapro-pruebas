@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "CotizaPro",
+  "short_name": "CotizaPro",
+  "description": "Calcula costos, prepara cotizaciones y organiza pedidos de tu negocio.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf6",
+  "theme_color": "#fff8f1",
+  "orientation": "portrait",
+  "categories": ["business", "productivity"]
+}
