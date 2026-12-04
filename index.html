@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8f1">
+  <meta name="description" content="CotizaPro ayuda a pequeños negocios a calcular costos, preparar cotizaciones y organizar pedidos.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>CotizaPro — Tu negocio, mejor organizado</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="CotizaPro inicio"><span class="brand-mark">C</span><span>Cotiza<span class="brand-pro">Pro</span><small>Tu negocio, mejor organizado</small></span></a>
+      <span class="local-pill"><i></i> Guardado en este dispositivo</span>
+    </header>
+    <main id="app">
+      <section class="view active" id="view-inicio">
+        <div class="welcome-card">
+          <div><p class="eyebrow">UN BUEN DÍA PARA CREAR</p><h1>¡Hola! <span aria-hidden="true">✨</span></h1><p>Vamos a ponerle números claros a tus ideas.</p></div>
+          <div class="welcome-art" aria-hidden="true">🧁</div>
+          <button class="button button-light" data-go="calcular">＋ Crear nuevo pedido</button>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">TU RESUMEN</p><h2>Así va tu negocio</h2></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">📋</span><span class="stat-label">Pedidos guardados</span><strong id="stat-orders">0</strong></article>
+          <article class="stat-card"><span class="stat-icon">📅</span><span class="stat-label">Por entregar</span><strong id="stat-pending">0</strong></article>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">ACCESOS RÁPIDOS</p><h2>¿Qué necesitas hacer?</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="calcular"><span>🧮</span><strong>Calcular precio</strong><small>Conoce tus costos y utilidad</small><b>Empezar →</b></button>
+          <button class="quick-card" data-go="pedidos"><span>🗂️</span><strong>Mis pedidos</strong><small>Organiza tus próximos trabajos</small><b>Ver pedidos →</b></button>
+        </div>
+        <div class="section-heading"><div><p class="eyebrow">PARA TENER EN CUENTA</p><h2>Un consejo para tu negocio</h2></div></div>
+        <article class="tip-card"><span>💡</span><p><strong>No olvides tu tiempo.</strong> Tu trabajo también tiene valor. Incluye la mano de obra al calcular el precio de cada pedido.</p></article>
+      </section>
+
+      <section class="view" id="view-calcular">
+        <div class="page-heading"><p class="eyebrow">CALCULADORA</p><h1>Calcula tu precio</h1><p>Registra lo que necesitas para preparar tu pedido.</p></div>
+        <form id="quote-form" class="panel form-panel">
+          <label class="field"><span>¿Qué vas a preparar?</span><input id="product" maxlength="70" value="Pastel personalizado" required placeholder="Ej. Pastel de cumpleaños"></label>
+          <label class="field"><span>Porciones o unidades</span><input id="servings" type="number" min="1" step="1" value="20" required></label>
+          <div class="form-divider"><span>Costos de elaboración</span><small>En pesos mexicanos (MXN)</small></div>
+          <div class="input-grid">
+            <label class="field"><span>Ingredientes</span><div class="money-input"><b>$</b><input id="ingredients" type="number" min="0" step="0.01" value="320"></div></label>
+            <label class="field"><span>Decoración</span><div class="money-input"><b>$</b><input id="decoration" type="number" min="0" step="0.01" value="90"></div></label>
+            <label class="field"><span>Empaque</span><div class="money-input"><b>$</b><input id="packaging" type="number" min="0" step="0.01" value="45"></div></label>
+            <label class="field"><span>Mano de obra</span><div class="money-input"><b>$</b><input id="labor" type="number" min="0" step="0.01" value="180"></div></label>
+            <label class="field full"><span>Gas, luz y otros</span><div class="money-input"><b>$</b><input id="utilities" type="number" min="0" step="0.01" value="35"></div></label>
+          </div>
+          <div class="input-grid compact-grid">
+            <label class="field"><span>Merma (%)</span><input id="waste" type="number" min="0" max="100" step="0.1" value="5"></label>
+            <label class="field"><span>Utilidad sobre costo (%)</span><input id="markup" type="number" min="0" max="1000" step="1" value="35"></label>
+          </div>
+          <div class="result-card" aria-live="polite">
+            <div class="result-line"><span>Costos antes de merma</span><strong id="base-cost">$670.00</strong></div>
+            <div class="result-line"><span>Merma</span><strong id="waste-cost">$33.50</strong></div>
+            <div class="result-line total-line"><span>Costo total</span><strong id="total-cost">$703.50</strong></div>
+            <div class="result-line"><span>Utilidad estimada</span><strong id="profit">$246.23</strong></div>
+            <div class="suggested-price"><span>PRECIO SUGERIDO DE VENTA</span><strong id="suggested-price">$949.73</strong><small id="unit-price"> $47.49 por porción</small></div>
+          </div>
+          <div class="form-divider"><span>Anticipo y entrega</span><small>Opcional para tu cotización</small></div>
+          <div class="input-grid">
+            <label class="field"><span>Anticipo ($)</span><input id="advance" type="number" min="0" step="0.01" value="300"></label>
+            <label class="field"><span>Fecha de entrega</span><input id="delivery" type="date"></label>
+          </div>
+          <div class="balance-card"><div><span>Saldo pendiente</span><strong id="balance">$649.73</strong></div><span class="balance-note" id="advance-note">Anticipo: $300.00</span></div>
+          <button class="button button-primary button-wide" type="submit">Guardar pedido <span>→</span></button>
+          <p class="form-note">Puedes ajustar los valores. El precio sugerido se calcula agregando la utilidad indicada al costo total.</p>
+        </form>
+      </section>
+
+      <section class="view" id="view-pedidos">
+        <div class="page-heading"><p class="eyebrow">TU ORGANIZACIÓN</p><h1>Mis pedidos</h1><p>Ten a la mano tus cotizaciones y entregas.</p></div>
+        <div class="orders-toolbar"><span id="orders-count">0 pedidos</span><button class="button button-small button-primary" data-go="calcular">＋ Nuevo pedido</button></div>
+        <div id="orders-list" class="orders-list"></div>
+        <div id="orders-empty" class="empty-state"><span>🧁</span><h3>Tu lista comienza aquí</h3><p>Cuando guardes tu primer pedido, aparecerá en esta sección.</p><button class="button button-primary" data-go="calcular">Crear mi primer pedido</button></div>
+      </section>
+
+      <section class="view" id="view-mas">
+        <div class="page-heading"><p class="eyebrow">COTIZAPRO</p><h1>Más opciones</h1><p>Pequeñas herramientas para organizar tu negocio.</p></div>
+        <article class="profile-card"><span class="profile-avatar">🧁</span><div><strong>Mi emprendimiento</strong><small>Personaliza tu negocio próximamente</small></div><span class="soon-tag">Próximamente</span></article>
+        <div class="settings-list">
+          <div class="settings-item"><span>📦</span><div><strong>Respaldo de pedidos</strong><small>Exporta tus datos para conservarlos.</small></div><button id="export-data" class="text-button">Exportar</button></div>
+          <div class="settings-item"><span>💎</span><div><strong>CotizaPro Premium</strong><small>Más herramientas para hacer crecer tu negocio.</small></div><span class="soon-tag">En camino</span></div>
+          <div class="settings-item"><span>ℹ️</span><div><strong>Acerca de CotizaPro</strong><small>Versión de prueba 0.1 · Tus datos permanecen en este dispositivo.</small></div></div>
+        </div>
+        <p class="privacy-note">🔒 En esta versión de prueba, tus pedidos se guardan localmente en este dispositivo. No se envían a un servidor.</p>
+      </section>
+    </main>
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-tab="inicio"><span>⌂</span><small>Inicio</small></button>
+      <button class="nav-item" data-tab="pedidos"><span>▤</span><small>Pedidos</small></button>
+      <button class="nav-item nav-center" data-tab="calcular"><span>＋</span><small>Calcular</small></button>
+      <button class="nav-item" data-tab="mas"><span>⋯</span><small>Más</small></button>
+    </nav>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
